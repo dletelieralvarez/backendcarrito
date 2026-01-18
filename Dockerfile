@@ -1,0 +1,11 @@
+# Imagen recomendada para Java (Temurin)
+FROM eclipse-temurin:21-jre
+
+WORKDIR /app
+
+# Copia el jar generado por Maven
+COPY target/*.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java","-jar","/app/app.jar"]
